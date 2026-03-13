@@ -1,0 +1,318 @@
+{
+  "tenant": {
+    "id": "tenant-belgium-001",
+    "name": "Belgian Manufacturing Group",
+    "slug": "belgian-manufacturing-group",
+    "deployment_mode": "multi_tenant_saas"
+  },
+  "companies": [
+    {
+      "id": "company-bmg",
+      "legal_name": "Belgian Manufacturing Group NV",
+      "country": "Belgium",
+      "city": "Brussels",
+      "industry": "Industrial Manufacturing"
+    }
+  ],
+  "business_units": [
+    {"id": "bu-brussels-hq", "name": "Brussels HQ", "parent_unit_id": null},
+    {"id": "bu-plant-antwerp", "name": "Antwerp Plant", "parent_unit_id": "bu-brussels-hq"},
+    {"id": "bu-corporate-hr", "name": "Corporate HR", "parent_unit_id": "bu-brussels-hq"}
+  ],
+  "users": [
+    {"id": "user-1", "name": "Marie De Smet", "role": "sustainability_manager"},
+    {"id": "user-2", "name": "Jonas Vermeulen", "role": "esg_analyst"},
+    {"id": "user-3", "name": "Anouk Peeters", "role": "reviewer"},
+    {"id": "user-4", "name": "Luc Janssen", "role": "business_unit_contributor"},
+    {"id": "user-5", "name": "Sofie Wouters", "role": "executive_viewer"}
+  ],
+  "reporting_periods": [
+    {"id": "rp-2025", "label": "FY2025", "status": "active", "start_date": "2025-01-01", "end_date": "2025-12-31"},
+    {"id": "rp-2024", "label": "FY2024", "status": "closed", "start_date": "2024-01-01", "end_date": "2024-12-31"}
+  ],
+  "regulations": [
+    {
+      "id": "reg-csrd",
+      "name": "CSRD",
+      "region": "EU",
+      "applicability_tags": ["large_company", "eu", "manufacturing"],
+      "summary": "Corporate Sustainability Reporting Directive requirements for structured sustainability reporting.",
+      "obligations": ["prepare management-report sustainability disclosures", "maintain evidence and internal controls"],
+      "reporting_implications": "Requires coordinated collection of ESG data and documented internal review.",
+      "deadlines": ["2026-04-30"],
+      "version_history": ["2023-adoption", "2025-guidance-refresh"],
+      "change_log": ["Added stronger internal control expectations in implementation guidance."],
+      "source_metadata": {"source": "Curated consultant summary", "jurisdiction": "EU"}
+    },
+    {
+      "id": "reg-esrs",
+      "name": "ESRS",
+      "region": "EU",
+      "applicability_tags": ["esrs", "double_materiality", "disclosures"],
+      "summary": "European Sustainability Reporting Standards disclosure requirements and data needs.",
+      "obligations": ["topic disclosures", "cross-cutting disclosures", "double materiality assessment"],
+      "reporting_implications": "Maps evidence and KPI data to narrative disclosure obligations.",
+      "deadlines": ["rolling-by-filing-calendar"],
+      "version_history": ["2024-baseline"],
+      "change_log": ["Curated summary refreshed for consulting accelerators."],
+      "source_metadata": {"source": "Curated consultant summary", "jurisdiction": "EU"}
+    }
+  ],
+  "data_requests": [
+    {
+      "id": "dr-001",
+      "title": "Plant electricity consumption upload",
+      "metric_id": "metric-energy-total",
+      "owner": "Luc Janssen",
+      "due_date": "2026-03-20",
+      "status": "awaiting_submission",
+      "source_type": "xlsx_upload",
+      "validation_status": "pending"
+    },
+    {
+      "id": "dr-002",
+      "title": "HR diversity data confirmation",
+      "metric_id": "metric-diversity-ratio",
+      "owner": "Corporate HR",
+      "due_date": "2026-03-18",
+      "status": "submitted",
+      "source_type": "form_submission",
+      "validation_status": "approved"
+    }
+  ],
+  "metric_definitions": [
+    {
+      "id": "metric-energy-total",
+      "name": "Total energy use",
+      "description": "Combined electricity and fuel energy use in kWh.",
+      "formula": "sum(electricity_kwh + fuel_kwh)",
+      "unit": "kwh",
+      "topic": "Climate",
+      "quality_threshold": 0.85,
+      "source_hierarchy": ["metered_invoice", "erp_extract", "manual_estimate"]
+    },
+    {
+      "id": "metric-emissions-intensity",
+      "name": "Emissions intensity",
+      "description": "tCO2e per tonne of production output.",
+      "formula": "total_emissions / production_output_tonnes",
+      "unit": "tco2e_per_tonne",
+      "topic": "Climate",
+      "quality_threshold": 0.8,
+      "source_hierarchy": ["approved_emissions_run", "production_report"]
+    },
+    {
+      "id": "metric-diversity-ratio",
+      "name": "Workforce diversity ratio",
+      "description": "Share of workforce in tracked diversity group.",
+      "formula": "diverse_headcount / total_headcount",
+      "unit": "ratio",
+      "topic": "Own workforce",
+      "quality_threshold": 0.9,
+      "source_hierarchy": ["hr_extract", "payroll_report"]
+    }
+  ],
+  "metric_values": [
+    {
+      "id": "mv-001",
+      "name": "Total energy use",
+      "value": 1245000,
+      "unit": "kwh",
+      "reporting_period": "FY2025",
+      "mapped_requirements": ["ESRS-E1-1", "ESRS-E1-5"]
+    },
+    {
+      "id": "mv-002",
+      "name": "Emissions intensity",
+      "value": 0.48,
+      "unit": "tco2e_per_tonne",
+      "reporting_period": "FY2025",
+      "mapped_requirements": ["ESRS-E1-6"]
+    }
+  ],
+  "emissions": {
+    "scopes": {
+      "scope_1": 380.5,
+      "scope_2": 220.1,
+      "scope_3": 915.8,
+      "total": 1516.4
+    },
+    "factor_sources": ["DEFRA 2025", "Belgian residual electricity mix"],
+    "uncertainty_notes": ["Category 6 business travel still relies on estimated distance classes."]
+  },
+  "materiality_workspace": {
+    "stakeholders": [
+      {"name": "Employees", "category": "internal"},
+      {"name": "Industrial customers", "category": "external"},
+      {"name": "Regulators", "category": "external"}
+    ],
+    "topics": [
+      {
+        "topic": "Climate transition",
+        "severity": 4.8,
+        "likelihood": 4.2,
+        "financial_materiality": 4.6,
+        "rationale": "Energy costs and transition capex materially affect operations and disclosures."
+      },
+      {
+        "topic": "Workforce safety",
+        "severity": 4.7,
+        "likelihood": 3.8,
+        "financial_materiality": 4.0,
+        "rationale": "High consequence topic for plant operations and labor relations."
+      }
+    ]
+  },
+  "evidence_files": [
+    {
+      "id": "file-001",
+      "filename": "2025-energy-procedure.pdf",
+      "file_type": "pdf",
+      "topic": "Climate",
+      "sensitivity": "internal",
+      "reporting_period": "FY2025",
+      "status": "approved_for_ai"
+    },
+    {
+      "id": "file-002",
+      "filename": "hr-diversity-extract.xlsx",
+      "file_type": "xlsx",
+      "topic": "Own workforce",
+      "sensitivity": "restricted",
+      "reporting_period": "FY2025",
+      "status": "restricted_from_indexing"
+    }
+  ],
+  "evidence_chunks": [
+    {
+      "id": "chunk-001",
+      "source": "2025-energy-procedure.pdf",
+      "page_anchor": "p.4",
+      "approval_state": "approved",
+      "mapped_requirements": ["ESRS-E1-1"],
+      "text": "The Brussels HQ sustainability committee reviews monthly electricity and gas consumption variance reports and signs off corrective actions."
+    },
+    {
+      "id": "chunk-002",
+      "source": "2025-energy-procedure.pdf",
+      "page_anchor": "p.7",
+      "approval_state": "approved",
+      "mapped_requirements": ["ESRS-E1-5"],
+      "text": "Energy data is sourced from utility invoices, validated by the plant controller, and retained with source references for audit review."
+    },
+    {
+      "id": "chunk-003",
+      "source": "supplier-climate-questionnaire.docx",
+      "page_anchor": "section-3",
+      "approval_state": "pending_human_review",
+      "mapped_requirements": ["ESRS-E1-6"],
+      "text": "Supplier emissions data collection is being expanded to cover logistics partners."
+    }
+  ],
+  "disclosure_requirements": [
+    {
+      "id": "disc-001",
+      "code": "ESRS-E1-1",
+      "title": "Climate transition plan",
+      "support_status": "fully_supported"
+    },
+    {
+      "id": "disc-002",
+      "code": "ESRS-S1-9",
+      "title": "Training and skills development",
+      "support_status": "partially_supported"
+    }
+  ],
+  "questionnaires": [
+    {
+      "id": "q-001",
+      "name": "Investor ESG DDQ 2026",
+      "respondent_type": "investor",
+      "status": "draft_with_ai_support"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Approve climate disclosure draft",
+      "owner": "Anouk Peeters",
+      "due_date": "2026-03-15",
+      "status": "blocked",
+      "blocker": "Need confirmation from Legal on wording around transition financing."
+    },
+    {
+      "id": "task-002",
+      "title": "Validate electricity upload",
+      "owner": "Jonas Vermeulen",
+      "due_date": "2026-03-14",
+      "status": "in_progress",
+      "blocker": ""
+    }
+  ],
+  "approvals": [
+    {
+      "id": "ap-001",
+      "target_type": "disclosure_draft",
+      "target_id": "disc-001",
+      "state": "pending_human_review",
+      "reviewer": "Anouk Peeters"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": "log-001",
+      "event_type": "upload_detected_sensitive_content",
+      "resource_type": "evidence_file",
+      "resource_id": "file-002",
+      "created_at": "2026-03-12T09:15:00Z"
+    },
+    {
+      "id": "log-002",
+      "event_type": "ai_disclosure_draft_generated",
+      "resource_type": "disclosure_draft",
+      "resource_id": "disc-001",
+      "created_at": "2026-03-12T10:00:00Z"
+    }
+  ],
+  "dashboard": {
+    "readiness": [
+      {"topic": "Climate", "value": 82, "status": "on_track"},
+      {"topic": "Own workforce", "value": 68, "status": "needs_attention"},
+      {"topic": "Governance", "value": 91, "status": "on_track"}
+    ],
+    "kpi_trends": [
+      {"label": "Energy use", "current": "1.245 GWh", "change": "-4.2%"},
+      {"label": "Emissions intensity", "current": "0.48", "change": "-6.1%"},
+      {"label": "Training hours / employee", "current": "9.4", "change": "+1.8%"}
+    ],
+    "approval_bottlenecks": [
+      {"stage": "Disclosure review", "count": 3},
+      {"stage": "Sensitive export approval", "count": 1}
+    ],
+    "timeline": [
+      {"milestone": "ESRS draft complete", "date": "2026-03-28", "status": "in_progress"},
+      {"milestone": "Executive sign-off", "date": "2026-04-10", "status": "upcoming"}
+    ]
+  },
+  "security_settings": {
+    "retention_policies": [
+      {"document_class": "internal", "retention_days": 2555},
+      {"document_class": "restricted", "retention_days": 3650}
+    ],
+    "classification_rules": [
+      {"document_class": "payroll_extract", "sensitivity": "restricted", "indexing_allowed": false},
+      {"document_class": "policy_document", "sensitivity": "internal", "indexing_allowed": true}
+    ],
+    "model_access_policy": {
+      "name": "Approved evidence only",
+      "allowed_classifications": ["internal", "confidential"],
+      "require_approved_evidence": true,
+      "max_chunk_count": 6
+    },
+    "export_policy": {
+      "sensitive_exports_require_approval": true,
+      "watermark_drafts": true
+    },
+    "allowed_file_types": ["pdf", "csv", "xlsx", "docx", "txt"]
+  }
+}

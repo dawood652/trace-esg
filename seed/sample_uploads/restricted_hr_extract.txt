@@ -1,0 +1,4 @@
+Confidential payroll note
+Employee contact: clara@example.com
+Gross pay adjustment approved for personnel id 12.12.12-123.45
+This file should be treated as restricted and excluded from unrestricted indexing.

@@ -1,0 +1,7 @@
+Belgian Manufacturing Group NV
+FY2025 energy invoice summary
+
+Brussels HQ electricity consumption for January 2025: 102,000 kWh
+Antwerp Plant electricity consumption for January 2025: 221,400 kWh
+Source owner: Plant controller
+Control note: invoice totals reconciled to ledger extract on 2025-02-05

@@ -1,0 +1,17 @@
+{
+  "name": "esg-junior-analyst-agent",
+  "private": true,
+  "version": "0.2.0",
+  "workspaces": [
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev --",
+    "build:web": "npm --workspace apps/web run build",
+    "lint:web": "npm --workspace apps/web run lint",
+    "test:api": "PYTHONPATH=apps/api python3 -m unittest discover -s apps/api/tests -p 'test_*.py'",
+    "test": "npm run test:api",
+    "check": "PYTHONPATH=apps/api python3 -m unittest discover -s apps/api/tests -p 'test_*.py'"
+  }
+}
